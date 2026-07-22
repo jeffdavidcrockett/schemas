@@ -1,0 +1,57 @@
+schema_version: 1.0.0
+
+device:
+  manufacturer: "L3Harris"
+  model: "m1-2020"
+  protocol: modbus_rtu
+  address_base: 0
+
+registers:
+  - data:
+    - key: "inv_p"
+      address: 0
+      register_type: holding
+      data_type: int16
+      register_count: 1
+      scale: 1
+      unit: "W"
+      writable: false
+      description: "Inverter Power"
+
+    - key: "inv_v"
+      address: 1
+      register_type: holding
+      data_type: uint16
+      register_count: 1
+      scale: 1
+      unit: "V"
+      writable: false
+      description: "Inverter Voltage"
+  
+  - settings:
+    - key: "grid_type"
+      address: 10
+      register_type: holding
+      data_type: uint8
+      register_count: 1
+      scale: 1
+      unit: null
+      writable: true
+      values:
+        0: "Single_Phase"
+        1: "Split_Phase"
+        2: "US_120V/208V"
+        3: "JP_120V"
+      description: "Grid Type Configuration"
+
+    - key: "grid_f_min"
+      address: 11
+      register_type: holding
+      data_type: uint8
+      register_count: 1
+      scale: 0.01
+      unit: "Hz"
+      writable: true
+      minimum: 40000
+      maximum: 70000
+      description: "Minimum Grid Frequency Threshold"
